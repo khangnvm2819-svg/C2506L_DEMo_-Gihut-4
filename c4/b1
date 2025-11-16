@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+typedef struct {
+    int tu, mau;
+} PhanSo;
+
+int gcd(int a, int b) {
+    while(b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+PhanSo rutGon(PhanSo p) {
+    int g = gcd(p.tu, p.mau);
+    p.tu /= g;
+    p.mau /= g;
+    if(p.mau < 0) { // chuyển mẫu dương
+        p.mau = -p.mau;
+        p.tu = -p.tu;
+    }
+    return p;
+}
+
+PhanSo cong(PhanSo a, PhanSo b) {
+    PhanSo kq;
+    kq.tu = a.tu*b.mau + b.tu*a.mau;
+    kq.mau = a.mau * b.mau;
+    return rutGon(kq);
+}
+
+PhanSo tru(PhanSo a, PhanSo b) {
+    PhanSo kq;
+    kq.tu = a.tu*b.mau - b.tu*a.mau;
+    kq.mau = a.mau * b.mau;
+    return rutGon(kq);
+}
+
+PhanSo nhanPS(PhanSo a, PhanSo b) {
+    PhanSo kq;
+    kq.tu = a.tu*b.tu;
+    kq.mau = a.mau*b.mau;
+    return rutGon(kq);
+}
+
+PhanSo chia(PhanSo a, PhanSo b) {
+    PhanSo kq;
+    kq.tu = a.tu*b.mau;
+    kq.mau = a.mau*b.tu;
+    return rutGon(kq);
+}
+
+int main() {
+    PhanSo p, q;
+
+    printf("Nhap phan so thu 1 (tu mau): ");
+    scanf("%d%d", &p.tu, &p.mau);
+
+    printf("Nhap phan so thu 2 (tu mau): ");
+    scanf("%d%d", &q.tu, &q.mau);
+
+    PhanSo c = cong(p, q);
+    PhanSo t = tru(p, q);
+    PhanSo n = nhanPS(p, q);
+    PhanSo d = chia(p, q);
+
+    printf("\nCong: %d/%d", c.tu, c.mau);
+    printf("\nTru : %d/%d", t.tu, t.mau);
+    printf("\nNhan: %d/%d", n.tu, n.mau);
+    printf("\nChia: %d/%d", d.tu, d.mau);
+
+    return 0;
+}
